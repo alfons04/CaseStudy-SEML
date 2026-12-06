@@ -1,0 +1,34 @@
+name: seml
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION}
+    container_name: fastapi_seml
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./.env
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      args:
+        PYTHON_VERSION: ${PYTHON_VERSION}
+    container_name: worker
+    command: ["python", "-m", "worker.worker"]
+    env_file:
+      - ./.env
+    volumes:
+      - type: bind
+        source: ../ml_model/model.pkl
+        target: /app/ml_model/model.pkl
+        read_only: true
+  
+  redis:
+    image: redis:7
+    container_name: redis
+

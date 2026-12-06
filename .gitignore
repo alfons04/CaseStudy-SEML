@@ -1,0 +1,16 @@
+# Lokale Python-Umgebung
+.venv/
+
+# Automatisch erzeugte Python-Dateien
+__pycache__/
+*.pyc
+
+# Test- und Lint-Caches
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# vscode
+.vscode
