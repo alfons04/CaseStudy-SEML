@@ -1,0 +1,51 @@
+name: SMEL-ML
+
+on:
+  psuh:
+  pull_request:
+
+permssions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  ci-pipeline:
+    name: Lint, test, build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install pytest ruff
+
+      - name: Run Ruff
+        run: python -m ruff check api worker ml_model tests
+
+      - name: Train model for prediction tests
+        run: python -m ml_model.train
+
+      - name: Run unit tests
+        run: python -m pytest -v tests
+
+      - name: Build Images
+        run: |
+          printf 'PYTHON_VERSION=%s\nREDIS_URL=redis://redis:6379/0\n' \
+            "$PYTHON_VERSION" > infra/.env
+          docker compose --env-file infra/.env \
+            -f infra/docker-compose.yml build api worker
+
