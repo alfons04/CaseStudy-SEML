@@ -3,7 +3,7 @@ from typing import Literal
 
 
 
-class PredictRequest(BaseModel):
+class PredictionRequest(BaseModel):
     sepal_length: float
     sepal_width: float
     petal_length: float
@@ -16,4 +16,4 @@ class PredictionResponse(BaseModel):
 class ResultResponse(BaseModel):
     task_id: str
     status: Literal["queued", "completed"]
-    prediction: str | None
+    prediction: str | None=None

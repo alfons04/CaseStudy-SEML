@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from api.schemas import PredictionResponse, ResultResponse, PredictRequest
+from api.schemas import PredictionResponse, ResultResponse, PredictionRequest
 from uuid import uuid4
 from redis import Redis
 import os
@@ -23,7 +23,7 @@ redis_client = Redis.from_url(
 
 
 @app.post("/predict", response_model=PredictionResponse, status_code=202, tags=[TAG])
-def predict(request: PredictRequest):
+def predict(request: PredictionRequest):
     task_id = str(uuid4())
     job = {"task_id": task_id, "features": request.model_dump()}
     try:

@@ -2,8 +2,8 @@ import json
 import logging
 import os
 from redis import Redis
-from api.schemas import PredictRequest, ResultResponse
-from ml_model.model import load_model, predict
+from api.schemas import ResultResponse
+from ml_model.model import predict
 
 QUEUE_NAME = "Prediction-Queue"
 logger = logging.getLogger("worker")

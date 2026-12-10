@@ -1,7 +1,7 @@
-# Lokale Python-Umgebung
+# local python-environment
 .venv/
 
-# Automatisch erzeugte Python-Dateien
+# automatic generated python-files
 __pycache__/
 *.pyc
 
@@ -14,3 +14,7 @@ __pycache__/
 
 # vscode
 .vscode
+
+#
+.env
+.env.*
