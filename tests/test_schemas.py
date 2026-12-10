@@ -3,8 +3,6 @@ from pydantic import ValidationError
 
 from api.schemas import PredictionRequest, ResultResponse
 
-
-
 VALID_FEATURES = {
     "sepal_length": 5.1,
     "sepal_width": 3.5,

@@ -1,7 +1,7 @@
 import pytest
 
-
 from ml_model.model import predict, preprocess
+
 
 def test_preprocess_returns_preprocessed_feature():
     result = preprocess(5.1, 3.5, 1.4, 0.2)

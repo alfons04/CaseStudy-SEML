@@ -1,12 +1,13 @@
-from fastapi import FastAPI
-from api.schemas import PredictionResponse, ResultResponse, PredictionRequest
-from uuid import uuid4
-from redis import Redis
-import os
 import json
-from fastapi import HTTPException
-from redis.exceptions import RedisError
 import logging
+import os
+from uuid import uuid4
+
+from fastapi import FastAPI, HTTPException
+from redis import Redis
+from redis.exceptions import RedisError
+
+from api.schemas import PredictionRequest, PredictionResponse, ResultResponse
 
 TAG = "Iris Model"
 QUEUE_NAME = "Prediction-Queue"
@@ -28,11 +29,11 @@ def predict(request: PredictionRequest):
     job = {"task_id": task_id, "features": request.model_dump()}
     try:
         redis_client.rpush(QUEUE_NAME, json.dumps(job))
-    except RedisError as exc:
-        logger.exception("Could not queue prediction task ", task_id)
+    except RedisError:
+        logger.exception(f"Could not queue prediction task {task_id}")
         raise HTTPException(status_code=503,detail="Prediction queue unavailable")
 
-    logger.info("Queued prediction task", task_id)
+    logger.info(f"Queued prediction task {task_id}")
     return PredictionResponse(task_id=task_id)
 
 

@@ -1,6 +1,7 @@
 import pickle
-from pathlib import Path
 from math import isfinite
+from pathlib import Path
+
 from sklearn.datasets import load_iris
 
 MODEL_PATH = Path(__file__).with_name("model.pkl")

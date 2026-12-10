@@ -1,7 +1,9 @@
 import json
 import logging
 import os
+
 from redis import Redis
+
 from api.schemas import ResultResponse
 from ml_model.model import predict
 
@@ -17,7 +19,7 @@ redis_client = Redis.from_url(
 
 def main():
     while True:
-        queue_name, raw_job = redis_client.blpop(keys=[QUEUE_NAME], timeout=None)
+        _queue_name, raw_job = redis_client.blpop(keys=[QUEUE_NAME], timeout=None)
         job = json.loads(raw_job)
         task_id = job["task_id"]
         features = job["features"]

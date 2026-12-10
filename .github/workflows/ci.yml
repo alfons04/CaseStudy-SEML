@@ -4,7 +4,7 @@ on:
   psuh:
   pull_request:
 
-permssions:
+permissions:
   contents: read
 
 env:
