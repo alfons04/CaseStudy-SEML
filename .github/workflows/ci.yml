@@ -1,7 +1,7 @@
 name: SMEL-ML
 
 on:
-  psuh:
+  push:
   pull_request:
 
 permissions:
